@@ -1,0 +1,5 @@
+# Local isolated worktrees
+.worktrees/
+
+# Local agent execution state
+.superpowers/
