@@ -1,0 +1,7 @@
+Django==6.0.10
+djangorestframework==3.18.3
+drf-spectacular==0.30.0
+psycopg[binary]==3.3.9
+celery==5.7.0
+redis==8.2.0
+gunicorn==27.0.1

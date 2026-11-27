@@ -3,3 +3,35 @@
 
 # Local agent execution state
 .superpowers/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+
+# Node and browser tests
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Runtime data
+staticfiles/
+media/
+*.log
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
