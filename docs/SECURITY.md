@@ -1,0 +1,23 @@
+# Modèle de sécurité
+
+État : exigences et plan de contrôle ; aucun contrôle n'est encore implémenté.
+
+## Actifs et menaces
+
+Actifs : identités, données commerciales, avis, PDFs importés, médias, données de paiement limitées aux références fournisseur, journaux et secrets. Menaces prioritaires : lecture inter-tenant, escalade de rôle, URLs de QR malveillantes, SSRF via import et aperçu, PDF hostile, XSS dans contenu publié, usurpation de webhook, abus d'avis, fuite de secrets et restauration impossible.
+
+## Contrôles obligatoires
+
+- Auth : sessions `HttpOnly`, `Secure`, `SameSite`, rotation, CSRF, limitation de tentatives, récupération à jeton court et usage unique ; MFA pour super admin avant production.
+- RBAC : permissions par action/ressource côté backend ; propriétaire, gestionnaire, éditeur, analyste, lecteur selon matrice à finaliser ; support et super admin séparés avec accès justifié et audité.
+- Tenants : RLS PostgreSQL + filtrage applicatif, refus sans contexte, rôle DB sans bypass, tests inter-tenant sur API, workers, exports et objets.
+- Entrées : validation stricte, échappement HTML, CSP, limites de taille/type, analyse des fichiers, traitement OCR isolé avec ressources plafonnées ; aucune URL arbitraire récupérée par le serveur sans garde SSRF.
+- QR : schémas HTTPS autorisés pour redirections web, destinations contrôlées et réévaluées, domaine de résolution dédié, limites de débit et consentement pour analytics.
+- Paiement : collecte de cartes hébergée chez le fournisseur ; ne stocker ni PAN ni secret de paiement ; vérifier signature et horodatage de webhook, dédupliquer les événements.
+- Secrets : variables chiffrées côté plateforme, aucun secret dans Git, rotation, permissions minimales. Logs structurés sans payload sensible ; journal d'audit append-only et conservation définie.
+- Chaîne d'approvisionnement : lockfiles, scans de dépendances et images, licences vérifiées, revue des mises à jour et provenance des builds.
+- Continuité : sauvegarde DB et objets, chiffrement, test de restauration, RPO/RTO mesurés, procédure d'incident et de notification.
+
+## Preuves exigées avant production
+
+Tests d'autorisation et RLS, tests d'upload hostile, XSS, CSRF, webhook rejoué, QR abusif, revue OWASP, scan de dépendances, restauration sur staging isolé et revue manuelle des permissions. Une conformité légale ou sécurité ne sera pas affirmée sans audit correspondant.
