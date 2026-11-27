@@ -261,3 +261,9 @@ code {
     @apply bg-background text-foreground;}
   html {
     @apply font-sans;}}
+
+@layer base {
+  html { color-scheme: light; }
+  body { margin: 0; min-width: 320px; min-height: 100svh; }
+  #root { width: auto; min-height: 100svh; margin: 0; border: 0; text-align: start; }
+}
