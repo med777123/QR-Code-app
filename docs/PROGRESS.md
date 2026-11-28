@@ -17,14 +17,15 @@
 
 ## 28 novembre 2026 — Phase 01-B, acceptation et workflow
 
-- **État local : PASS ; état de publication : PARTIAL jusqu'à la CI de la Pull Request.** Branche dédiée `phase-01b-foundation-acceptance` créée depuis `origin/main` à `ca2310b` dans le worktree existant.
+- **État : PASS, en attente de validation finale du propriétaire.** Branche dédiée `phase-01b-foundation-acceptance` créée depuis `origin/main` à `ca2310b` dans le worktree existant.
 - Git, worktrees et remotes inspectés sans modifier l'autre worktree. Son `main` local est resté à `ec140c3`, neuf commits derrière `origin/main`, conformément à l'interdiction de toucher aux autres worktrees.
 - Isolation Docker contrôlée : aucun conteneur privilégié, aucun socket Docker, seul Nginx publie `8088`, réseau `data` interne et volumes persistants dédiés.
 - Persistance PostgreSQL confirmée deux fois par UUID relu après redémarrage puis sonde supprimée.
 - Tests dans Docker : backend 7/7, frontend 3/3, ESLint, TypeScript, build production et Playwright 2/2. Scan de secrets courant et historique : aucun motif à haute confiance détecté.
 - Deux défauts de workflow corrigés : accès du test CI depuis l'image backend de test et accès Playwright au frontend via le nom interne `proxy`.
+- Pull Request [#2](https://github.com/med777123/QR-Code-app/pull/2) ouverte sans fusion ; CI `46197096372` terminée avec succès pour backend, frontend et intégration.
 - Aucun module métier, merge `main`, déploiement Railway ou dépense n'a été réalisé.
 
 ## Prochaine porte
 
-Terminer la Pull Request et sa CI pour la Phase 01-B, puis obtenir la validation explicite du propriétaire. Le plan de Phase 02 peut être relu, mais son implémentation ne doit pas commencer avant cette porte.
+Obtenir la validation explicite du propriétaire avant toute fusion de la Pull Request #2 et avant l'implémentation de Phase 02. Le plan Phase 02 peut seulement être relu à ce stade.

@@ -88,6 +88,7 @@ Date d'exécution : 28 novembre 2026. Base inspectée : `origin/main` à `ca2310
 | Frontend en Docker | ESLint, TypeScript, `3 passed`, build production 403.34 kB / gzip 132.49 kB | PASS |
 | Playwright en Docker | `2 passed` via le proxy same-origin, dépôt monté en lecture seule | PASS |
 | Dernière CI de la base | run `46190322145`, backend/frontend/integration success | PASS |
+| CI Pull Request Phase 01-B | PR #2, run `46197096372`, backend/frontend/integration success | PASS |
 
 ### Défauts révélés et corrigés
 
@@ -97,9 +98,8 @@ Date d'exécution : 28 novembre 2026. Base inspectée : `origin/main` à `ca2310
 
 ### Limites restantes
 
-- La CI de la branche et de la Pull Request Phase 01-B n'existe pas encore au moment de ce premier rapport local ; le verdict de publication reste PARTIAL jusqu'à son résultat terminal.
 - Master Nginx root, root filesystems inscriptibles, capacités Linux par défaut et absence de scan d'image automatisé.
 - Le scan de secrets par motifs à haute confiance ne remplace pas un outil spécialisé ni la rotation préventive.
 - Aucun contrôle RBAC, RLS ou isolation métier inter-tenant n'est revendiqué avant Phase 02.
 
-**Statut local Phase 01-B : PASS. Statut de phase avant publication : PARTIAL.**
+**Statut Phase 01-B : PASS — contrôles locaux et CI de Pull Request réussis, en attente de validation propriétaire avant fusion et Phase 02.**
