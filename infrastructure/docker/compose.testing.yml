@@ -1,0 +1,29 @@
+services:
+  postgres:
+    environment:
+      POSTGRES_DB: esix_test
+      POSTGRES_USER: esix_test
+      POSTGRES_PASSWORD: test-only-password
+
+  backend:
+    build:
+      args:
+        REQUIREMENTS_FILE: testing.txt
+    entrypoint: []
+    command: ["pytest", "-q"]
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.testing
+      DJANGO_SECRET_KEY: test-only-key
+      POSTGRES_DB: esix_test
+      POSTGRES_USER: esix_test
+      POSTGRES_PASSWORD: test-only-password
+    healthcheck:
+      disable: true
+
+  frontend:
+    command: ["npm", "test"]
+    healthcheck:
+      disable: true
+
+  proxy:
+    profiles: ["integration"]
