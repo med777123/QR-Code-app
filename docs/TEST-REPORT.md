@@ -60,7 +60,7 @@ Dates d'exécution : 27–28 novembre 2026. Environnement : Windows, Docker Engi
 ### Limites restantes
 
 - Le découpage par routes deviendra nécessaire lorsque les modules métier feront croître le bundle ; aucun avertissement de taille n'est présent sur la fondation actuelle.
-- Le workflow GitHub Actions est versionné et ses actions sont épinglées par SHA, mais il n'a pas encore été exécuté sur GitHub puisque la branche n'est ni poussée ni fusionnée.
+- Le workflow GitHub Actions a été exécuté après correction sur le push `d0edabf` : backend, frontend et intégration sont tous terminés avec succès dans l'exécution `46190021639`. Les exécutions rouges antérieures restent visibles dans l'historique GitHub.
 - Aucun staging Railway, scan d'image, test de charge, audit OWASP, RBAC ou isolation tenant n'est réalisé dans cette phase.
 - Les chaînes FR/EN/AR et la direction RTL sont préparées structurellement ; la localisation complète appartient aux phases produit.
 
