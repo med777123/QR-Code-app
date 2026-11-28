@@ -12,6 +12,17 @@
 
 Ces mesures ne constituent pas encore un audit de sécurité. RLS, RBAC, CSP, rate limiting, scans automatisés, gestion des uploads et tests OWASP appartiennent aux phases ultérieures.
 
+## Preuves Phase 01-B
+
+- Les six services Compose ont été inspectés : `Privileged=false` et aucun montage du socket Docker.
+- Seul le proxy possède un binding hôte, sur `8088`; le réseau de données est confirmé `internal=true`.
+- Les processus applicatifs sont non-root (`esix` ou `node`) ; PostgreSQL et Redis abandonnent les privilèges dans leur entrypoint officiel. Les workers Nginx sont `nginx`, mais son master reste root.
+- Les fichiers suivis et l'historique Git ont été contrôlés pour les fichiers `.env`, clés privées, clés AWS, jetons GitHub, Stripe et Slack à formats connus, sans correspondance. Ce scan ciblé n'est pas un audit exhaustif ni un remplacement de secret scanning GitHub.
+- Deux marqueurs UUID distincts ont été relus après redémarrage PostgreSQL puis supprimés.
+- Les tests applicatifs et Playwright ont été exécutés dans des conteneurs avec le dépôt monté en lecture seule pour le navigateur.
+
+Limites acceptées pour la fondation : root filesystems Docker encore inscriptibles, master Nginx root, absence de `cap_drop`, de seccomp personnalisé, de scan d'image automatisé et de test d'intrusion. Ces points doivent être requalifiés avant la release et ne permettent pas d'affirmer une conformité de production.
+
 ## Actifs et menaces
 
 Actifs : identités, données commerciales, avis, PDFs importés, médias, données de paiement limitées aux références fournisseur, journaux et secrets. Menaces prioritaires : lecture inter-tenant, escalade de rôle, URLs de QR malveillantes, SSRF via import et aperçu, PDF hostile, XSS dans contenu publié, usurpation de webhook, abus d'avis, fuite de secrets et restauration impossible.

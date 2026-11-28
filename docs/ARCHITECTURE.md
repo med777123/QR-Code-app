@@ -8,6 +8,14 @@ Le monorepo sépare Django/DRF, React/Vite, l'infrastructure et les tests. Nginx
 
 Redis et Celery sont disponibles uniquement avec le profil Compose `async`. Le développement utilise Vite, les tests ont un override isolé, et la cible frontend de production compile les assets puis les sert avec Nginx. Les réglages Django sont séparés en `development`, `testing` et `production`. Railway reste une cible documentaire sans ressource créée.
 
+## Topologie vérifiée en Phase 01-B
+
+Le rendu Compose et les conteneurs actifs confirment deux réseaux dédiés : `esix-smart-business_data`, interne, relie PostgreSQL, backend, Redis et Celery ; `esix-smart-business_edge` relie proxy, frontend et backend. Seul le proxy publie un port hôte (`8088:8080`). PostgreSQL, Redis, backend, frontend et Celery n'exposent aucun port hôte. Aucun service ne monte `/var/run/docker.sock` et aucun n'utilise le mode privilégié.
+
+Les volumes `esix_postgres_data`, `esix_redis_data` et `esix_static_data` sont préfixés par le projet Compose et distincts des autres applications. Les tests Compose utilisent un nom de projet séparé ; leurs conteneurs, réseaux et volumes temporaires sont contrôlés puis retirés sans `down -v` ni prune. L'override de test monte uniquement le workflow CI en lecture seule pour son test de régression. Voir [ENVIRONMENT-ISOLATION.md](ENVIRONMENT-ISOLATION.md).
+
+Le backend et Celery s'exécutent sous l'utilisateur `esix`, et le frontend sous `node`. Les images officielles PostgreSQL et Redis lancent leur processus principal sous leurs UID dédiés après l'entrypoint. Nginx conserve un master root avec des workers `nginx`; les root filesystems ne sont pas encore en lecture seule. Ce résidu est documenté comme durcissement ultérieur, pas comme propriété déjà corrigée.
+
 ```mermaid
 flowchart LR
   V[Visiteurs et équipes] --> W[React + Vite : landing, console et site public]
