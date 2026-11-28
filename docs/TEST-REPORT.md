@@ -28,7 +28,7 @@ Dates d'exécution : 27–28 novembre 2026. Environnement : Windows, Docker Engi
 
 | Contrôle exécuté | Résultat réel | Statut |
 | --- | --- | --- |
-| `pytest backend/tests -q` | `6 passed in 0.50s` | PASS |
+| `pytest backend/tests -q` | `7 passed in 0.35s` après ajout du test de régression CI | PASS |
 | `ruff check backend` | `All checks passed!` | PASS |
 | `ruff format --check backend` | `18 files already formatted` | PASS |
 | `pip check` | `No broken requirements found.` | PASS |
@@ -54,6 +54,7 @@ Dates d'exécution : 27–28 novembre 2026. Environnement : Windows, Docker Engi
 - Celery ne démarrait pas avec Redis car Kombu importait `packaging` : dépendance directe verrouillée avec hashes, puis worker retesté healthy.
 - Résolution de `@playwright/test` depuis `tests/e2e` : lanceur Node portable ajouté, sans déplacer les tests hors de la structure demandée.
 - Gunicorn tentait de créer son socket de contrôle sous le répertoire utilisateur non inscriptible `/nonexistent` : `XDG_RUNTIME_DIR` pointe désormais vers `/tmp/gunicorn`, appartenant à l'utilisateur non-root ; les journaux confirment l'écoute du socket sans erreur de permissions.
+- GitHub Actions avait fait évoluer `ubuntu-latest` vers Ubuntu 26.04, image sans Python 3.14.0 dans `actions/python-versions` : les trois jobs sont épinglés sur Ubuntu 24.04 et un test empêche le retour de l'alias flottant.
 - Configurations TypeScript/ESLint ajustées pour TypeScript 6, Vitest et Playwright ; les suites ont été rejouées après chaque correction.
 
 ### Limites restantes
