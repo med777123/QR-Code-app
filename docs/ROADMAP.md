@@ -15,7 +15,7 @@ Les phases sont séquentielles. Chaque sortie impose tests/vérifications réels
 
 Les 26 modules du PRD sont attribués à ces phases ; les dépendances critiques sont 1→2→3/4→5/6→7. La priorité commerciale de la landing n'autorise pas de faux prix ou une inscription décorative : les fondations de la phase 2 précèdent sa mise en service. Une vitrine visuelle peut être conçue pendant le cadrage, sans prétendre être lancée.
 
-Au 28 novembre 2026, les critères techniques de la Phase 01 sont atteints localement. Le passage à la Phase 02 reste bloqué par la porte de validation du propriétaire, conformément à la gouvernance du projet.
+Au 28 novembre 2026, les critères techniques de la Phase 01 sont atteints et les contrôles locaux renforcés de Phase 01-B sont PASS. La publication de la branche d'acceptation, sa Pull Request, sa CI terminale et la validation finale du propriétaire restent la porte avant toute implémentation de Phase 02. Le plan Phase 02 est préparé dans `docs/superpowers/plans/2026-11-28-phase-02-identity-isolation.md` sans code métier associé.
 
 ## Questions bloquantes avant les phases concernées
 

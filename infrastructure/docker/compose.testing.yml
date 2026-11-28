@@ -12,11 +12,14 @@ services:
     entrypoint: []
     command: ["pytest", "-q"]
     environment:
+      CI_WORKFLOW_PATH: /workspace/ci.yml
       DJANGO_SETTINGS_MODULE: config.settings.testing
       DJANGO_SECRET_KEY: test-only-key
       POSTGRES_DB: esix_test
       POSTGRES_USER: esix_test
       POSTGRES_PASSWORD: test-only-password
+    volumes:
+      - ./.github/workflows/ci.yml:/workspace/ci.yml:ro
     healthcheck:
       disable: true
 
