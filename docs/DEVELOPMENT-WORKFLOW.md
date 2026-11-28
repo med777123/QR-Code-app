@@ -25,8 +25,9 @@ git switch -c feature/<module> origin/main
 docker compose up -d --build --wait
 docker compose --profile async up -d --wait
 
-docker compose -p esix-tests -f docker-compose.yml -f infrastructure/docker/compose.testing.yml run --rm --build backend
-docker compose -p esix-tests -f docker-compose.yml -f infrastructure/docker/compose.testing.yml run --rm --build frontend
+$testProject = "esix-tests-$PID"
+docker compose -p $testProject -f docker-compose.yml -f infrastructure/docker/compose.testing.yml run --rm --build backend
+docker compose -p $testProject -f docker-compose.yml -f infrastructure/docker/compose.testing.yml run --rm --build frontend
 ```
 
 Le nom du projet de test doit être unique et ses ressources vérifiées avant nettoyage. Ne jamais employer `down -v` ou un prune pour simplifier ce nettoyage.
