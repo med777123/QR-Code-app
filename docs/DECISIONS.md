@@ -16,5 +16,8 @@ Statuts : **proposé** = choix d'architecture à valider ; **ouvert** = dépend 
 | D-010 | Ouvert | Budget Railway, stockage, email transactionnel, surveillance, région et exigences de résidence des données. | Avant mise en service. |
 | D-011 | Ouvert | Base juridique, consentement analytics, avis, durées de conservation, suppression/export selon marchés réels. | Avant collecte publique. |
 | D-012 | Proposé | Django 6.0 avec une version Python compatible et DRF compatible, sous réserve de verrouillage et vérification de sécurité au moment de l'installation. [Django 6.0](https://docs.djangoproject.com/en/6.0/releases/6.0/) prend en charge Python 3.12–3.14 ; [DRF](https://github.com/encode/django-rest-framework/blob/main/pyproject.toml) déclare une licence BSD-3-Clause et la compatibilité Django 6.0. | Phase 1, revalidation des versions publiées. |
+| D-013 | Acté Phase 01 | Django 6.0.10 est retenu avec Python 3.14.0 : drf-spectacular 0.30.0 annonce la compatibilité Django jusqu'à 6.0. Django 6.1 n'est pas adopté avant compatibilité déclarée. | Revoir lors d'une mise à niveau coordonnée. |
+| D-014 | Acté Phase 01 | TypeScript 6.0.3 est retenu malgré une version majeure plus récente : typescript-eslint 8.74 accepte TypeScript `<6.1`. | Revoir avec une version ESLint compatible. |
+| D-015 | Acté Phase 01 | Redis/Celery est un profil optionnel local ; PostgreSQL reste l'unique stockage métier. Les tâches asynchrones ne deviennent métier qu'après conception d'idempotence et de persistance. | Phase métier concernée. |
 
 Ces propositions ne valent pas approbation. Toute nouvelle dépendance reçoit une entrée de version/licence et, si elle touche la sécurité, la facture ou l'isolation, une décision explicite.

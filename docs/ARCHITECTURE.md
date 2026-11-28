@@ -1,6 +1,12 @@
 # Architecture cible
 
-État : conception, sans infrastructure créée.
+État : architecture cible ; le socle d'exécution de la Phase 01 est implémenté localement.
+
+## Socle Phase 01 livré
+
+Le monorepo sépare Django/DRF, React/Vite, l'infrastructure et les tests. Nginx est l'unique port hôte (`8088` par défaut) et route le frontend et `/api/` sur la même origine. PostgreSQL, le backend, le frontend et le proxy disposent de healthchecks. Le réseau `data` est interne ; seuls le proxy, le frontend et le backend partagent le réseau `edge`. Les volumes nommés conservent PostgreSQL, Redis et les fichiers statiques.
+
+Redis et Celery sont disponibles uniquement avec le profil Compose `async`. Le développement utilise Vite, les tests ont un override isolé, et la cible frontend de production compile les assets puis les sert avec Nginx. Les réglages Django sont séparés en `development`, `testing` et `production`. Railway reste une cible documentaire sans ressource créée.
 
 ```mermaid
 flowchart LR

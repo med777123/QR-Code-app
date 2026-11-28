@@ -11,6 +11,7 @@ Recorded on 2026-11-27 from the npm registry and PyPI project metadata. Exact di
 | Celery | 5.7.0 | BSD-3-Clause |
 | redis-py | 8.2.0 | MIT |
 | Gunicorn | 27.0.1 | MIT |
+| packaging | 26.4 | Apache-2.0 or BSD-2-Clause |
 | pytest | 9.2.0 | MIT |
 | pytest-django | 4.14.0 | BSD-3-Clause |
 | pytest-cov | 7.1.0 | MIT |
@@ -26,4 +27,14 @@ Recorded on 2026-11-27 from the npm registry and PyPI project metadata. Exact di
 | Vitest | 5.1.2 | MIT |
 | Playwright Test | 1.65.1 | Apache-2.0 |
 
-Container image versions and immutable digests are recorded after the first successful build. Any new dependency requires a version, license, maintenance review, and lockfile update.
+## Images officielles vérifiées
+
+| Image | Tag | Digest observé lors de la construction |
+| --- | --- | --- |
+| Python | `3.14.0-slim-bookworm` | `sha256:d13fa0424035d290decef3d575cea23d1b7d5952cdf429df8f5542c71e961576` |
+| Node.js | `22.23.0-alpine` | `sha256:ab07539e0988b63558ff621f5fbe1077054c39d9809112974fb79993949d41cd` |
+| PostgreSQL | `18.6-alpine` | `sha256:9ba53c7d41ea093baf5c1ba635ba5434c4f979880527d49bb7d9237d3193085b` |
+| Nginx | `1.28.0-alpine` | `sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284` |
+| Redis | `8.2.0-alpine` | `sha256:7521abdff715d396aa482183942f3fe643344287c29ccb66eee16ac08a92190f` |
+
+Les tags exacts sont utilisés dans les fichiers ; les digests servent de trace de provenance Phase 01. Toute nouvelle dépendance exige une revue de version, licence et maintenance, puis une mise à jour du lock.

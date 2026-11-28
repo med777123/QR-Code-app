@@ -1,6 +1,16 @@
 # Modèle de sécurité
 
-État : exigences et plan de contrôle ; aucun contrôle n'est encore implémenté.
+État : exigences et plan de contrôle ; les contrôles de fondation ci-dessous sont implémentés, les contrôles métier et multi-tenant restent à réaliser.
+
+## Contrôles de fondation implémentés
+
+- Conteneurs applicatifs non-root, images et dépendances directes verrouillées, hashes Python et lock npm.
+- PostgreSQL et Redis sans port hôte ; réseau de données Docker interne ; accès navigateur uniquement via le proxy same-origin.
+- Secrets injectés par variables d'environnement, `.env` ignoré, valeurs de production obligatoires dans l'override Compose.
+- Réglages production Django : HTTPS derrière proxy, redirection SSL, cookies sécurisés, HSTS, protection MIME et `DEBUG=False`.
+- GitHub Actions à permissions minimales et actions tierces épinglées par SHA ; aucun job de déploiement.
+
+Ces mesures ne constituent pas encore un audit de sécurité. RLS, RBAC, CSP, rate limiting, scans automatisés, gestion des uploads et tests OWASP appartiennent aux phases ultérieures.
 
 ## Actifs et menaces
 

@@ -19,3 +19,48 @@ Date : 27 novembre 2026 · Phase 0 documentaire.
 Les objectifs de performance, d'accessibilité, de sécurité, de reprise et d'isolation ne sont pas mesurés. Les scénarios d'essai correspondants seront implémentés et exécutés dans les phases indiquées par `ROADMAP.md`. Les versions/licences des dépendances n'ont pas été verrouillées car rien n'a été installé.
 
 **Statut de phase : PARTIAL** — conception et publication Git réalisées ; validation du propriétaire encore attendue.
+
+---
+
+## Phase 01 — Project Foundation
+
+Dates d'exécution : 27–28 novembre 2026. Environnement : Windows, Docker Engine 28.4.0, Docker Compose 2.39.4, Python 3.14.0, Node.js 22.23.x.
+
+| Contrôle exécuté | Résultat réel | Statut |
+| --- | --- | --- |
+| `pytest backend/tests -q` | `6 passed in 0.50s` | PASS |
+| `ruff check backend` | `All checks passed!` | PASS |
+| `ruff format --check backend` | `18 files already formatted` | PASS |
+| `pip check` | `No broken requirements found.` | PASS |
+| Django production `check --deploy --fail-level WARNING` | `System check identified no issues` avec variables temporaires non sensibles | PASS |
+| `npm ci` | 425 paquets installés, audit npm : `0 vulnerabilities` | PASS |
+| ESLint + TypeScript | aucun avertissement ESLint ; `tsc -b` réussi | PASS |
+| Vitest | `3 passed` dans 1 fichier | PASS |
+| Build Vite | build réussi ; bundle principal 403.34 kB, gzip 132.49 kB | PASS |
+| Build frontend production | cible multi-stage Node/Nginx construite ; bundle principal 403.34 kB, gzip 132.49 kB | PASS |
+| `docker compose build` | backend et frontend construits | PASS |
+| Services indispensables | PostgreSQL, backend, frontend et proxy : `healthy` | PASS |
+| Profil `async` | Redis et Celery : `healthy` après ajout explicite de `packaging==26.4` | PASS |
+| Migrations Django | 18 migrations présentes ; `migrate --check` réussi | PASS |
+| HTTP same-origin | frontend 200, health `ok`, ready `ready`, OpenAPI 200 | PASS |
+| Persistance PostgreSQL | marqueur UUID technique inséré, relu après redémarrage PostgreSQL, puis table de sonde supprimée | PASS |
+| Playwright Chromium | `2 passed` : UI + API same-origin, readiness, schéma et Swagger | PASS |
+| Compose testing isolé | backend `6 passed`, frontend `3 passed`; ressources de test supprimées ensuite | PASS |
+| Compose development/testing/production | les trois configurations passent `docker compose config`; production exige les secrets | PASS |
+
+### Défauts rencontrés et corrigés
+
+- Permissions Vite insuffisantes sur `/app` puis `node_modules/.vite` : installation npm déplacée sous l'utilisateur non-root `node`.
+- Celery ne démarrait pas avec Redis car Kombu importait `packaging` : dépendance directe verrouillée avec hashes, puis worker retesté healthy.
+- Résolution de `@playwright/test` depuis `tests/e2e` : lanceur Node portable ajouté, sans déplacer les tests hors de la structure demandée.
+- Gunicorn tentait de créer son socket de contrôle sous le répertoire utilisateur non inscriptible `/nonexistent` : `XDG_RUNTIME_DIR` pointe désormais vers `/tmp/gunicorn`, appartenant à l'utilisateur non-root ; les journaux confirment l'écoute du socket sans erreur de permissions.
+- Configurations TypeScript/ESLint ajustées pour TypeScript 6, Vitest et Playwright ; les suites ont été rejouées après chaque correction.
+
+### Limites restantes
+
+- Le découpage par routes deviendra nécessaire lorsque les modules métier feront croître le bundle ; aucun avertissement de taille n'est présent sur la fondation actuelle.
+- Le workflow GitHub Actions est versionné et ses actions sont épinglées par SHA, mais il n'a pas encore été exécuté sur GitHub puisque la branche n'est ni poussée ni fusionnée.
+- Aucun staging Railway, scan d'image, test de charge, audit OWASP, RBAC ou isolation tenant n'est réalisé dans cette phase.
+- Les chaînes FR/EN/AR et la direction RTL sont préparées structurellement ; la localisation complète appartient aux phases produit.
+
+**Statut Phase 01 : PASS — critères locaux atteints, en attente de validation explicite avant la Phase 02.**

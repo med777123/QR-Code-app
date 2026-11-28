@@ -2,6 +2,8 @@
 
 État : hypothèses, aucun achat ni service provisionné. Les montants changent ; revalider avant toute dépense.
 
+Phase 01 : aucune dépense ni ressource payante engagée. Les images, bibliothèques et outils utilisés localement sont open source. Le workflow GitHub Actions consommera le quota du compte lorsqu'il sera poussé et exécuté ; vérifier le quota disponible avant une utilisation intensive.
+
 ## Postes prévus
 
 | Poste | Hypothèse de départ | Déclencheur de coût |

@@ -2,6 +2,8 @@
 
 État : procédure cible, **aucun déploiement effectué**.
 
+La Phase 01 fournit des images multi-stage, des healthchecks et des réglages production utilisables comme base Railway. Aucun projet, service, base, domaine ou variable Railway n'a été créé ; cette absence de mutation externe est volontaire jusqu'à approbation et validation du budget.
+
 ## Environnements et services
 
 Développement local via Docker Compose. Staging Railway isolé de la production ; production seulement après approbation spécifique. Services cibles : frontend statique/serveur, API Django, worker, PostgreSQL et stockage d'objets durable adapté. Les services partagent uniquement les variables nécessaires, sur réseau privé quand disponible. Les migrations utilisent un rôle distinct du rôle applicatif.

@@ -1,6 +1,13 @@
 # Contrat API initial
 
-État : spécification de surface ; aucun endpoint n'est disponible.
+État : contrat initial ; les endpoints de plateforme ci-dessous sont implémentés, les surfaces métier restent spécifiées uniquement.
+
+| Endpoint implémenté | Rôle | Dépendance vérifiée |
+| --- | --- | --- |
+| `GET /api/v1/health/` | Liveness du processus API | Aucune dépendance externe |
+| `GET /api/v1/ready/` | Disponibilité réelle | Connexion PostgreSQL et absence de migration en attente |
+| `GET /api/v1/schema/` | Contrat OpenAPI 3 | drf-spectacular |
+| `GET /api/v1/docs/` | Swagger UI | Schéma OpenAPI |
 
 Base `/api/v1/`, JSON UTF-8, schéma OpenAPI versionné. Authentification par session sécurisée pour la console et protection CSRF ; actions machine/webhook par secret/signature spécifiques. Le tenant est choisi parmi les appartenances de l'utilisateur et résolu côté serveur. Pagination cursor, tri et filtres en liste blanche ; erreur uniforme avec `code`, `message`, `field_errors`, `request_id`.
 
