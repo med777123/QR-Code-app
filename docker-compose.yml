@@ -42,6 +42,7 @@ services:
         condition: service_healthy
     volumes:
       - esix_static_data:/app/staticfiles
+      - esix_media_data:/app/media
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready/', timeout=3)"]
       interval: 10s
@@ -130,6 +131,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+    volumes:
+      - esix_media_data:/app/media
     healthcheck:
       test: ["CMD-SHELL", "celery -A config inspect ping --destination celery@$${HOSTNAME} --timeout 5 | grep -q pong"]
       interval: 15s
@@ -143,6 +146,7 @@ volumes:
   esix_postgres_data:
   esix_redis_data:
   esix_static_data:
+  esix_media_data:
 
 networks:
   edge:

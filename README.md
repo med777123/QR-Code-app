@@ -1,6 +1,6 @@
 # ESIX Smart Business
 
-Plateforme SaaS multi-tenant pour créer une présence commerciale, publier un catalogue, générer des QR codes dynamiques et mesurer les campagnes. **État actuel : fondations techniques Phase 01 implémentées et validées localement.** Aucun module métier n'est encore développé et aucun déploiement n'a été effectué.
+Plateforme SaaS multi-tenant pour créer une présence commerciale, publier un catalogue, générer des QR codes dynamiques et mesurer les campagnes. **État actuel : fondations Phase 01 et noyau multi-tenant Phase 02-A implémentés sur feature branch.** Les modules produit restent à développer et aucun déploiement n'a été effectué.
 
 Version visée : `1.0.0 Professional` · Marché international · FR / EN / AR RTL.
 
@@ -8,6 +8,7 @@ Version visée : `1.0.0 Professional` · Marché international · FR / EN / AR R
 
 - [Produit et périmètre](docs/PRD.md)
 - [Architecture](docs/ARCHITECTURE.md) et [schéma des données](docs/DATABASE-SCHEMA.md)
+- [ERD Phase 02-A](docs/ERD.md), [conventions API](docs/API-CONVENTIONS.md) et [évaluation RLS](docs/RLS-EVALUATION.md)
 - [Design system](docs/DESIGN-SYSTEM.md) et [contrat API](docs/API.md)
 - [Sécurité](docs/SECURITY.md)
 - [Roadmap et portes de validation](docs/ROADMAP.md)
@@ -31,9 +32,10 @@ Le profil asynchrone reste optionnel : `docker compose --profile async up -d --w
 ## Validation
 
 ```powershell
-./scripts/verify-foundation.ps1
-cd frontend
-npm run test:e2e
+docker compose -f docker-compose.yml -f docker-compose.test.yml build backend-test frontend-test e2e-test
+docker compose -f docker-compose.yml -f docker-compose.test.yml run --rm backend-test pytest tests -q
+docker compose -f docker-compose.yml -f docker-compose.test.yml run --rm frontend-test npm test
+docker compose -f docker-compose.yml -f docker-compose.test.yml run --rm e2e-test
 ```
 
 Les environnements utilisent `config.settings.development`, `config.settings.testing` et `config.settings.production`. Les overrides Compose sont dans `infrastructure/docker/`. La cible production exige explicitement les secrets et domaines, et n'est pas déployée automatiquement.

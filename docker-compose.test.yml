@@ -1,0 +1,51 @@
+services:
+  backend-test:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        REQUIREMENTS_FILE: development.txt
+    entrypoint: []
+    command: ["pytest", "tests", "-q"]
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.testing
+      DJANGO_SECRET_KEY: testing-only-not-a-secret
+      POSTGRES_DB: ${POSTGRES_DB:-esix_smart_business}
+      POSTGRES_USER: ${POSTGRES_USER:-esix_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-development-only}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      CI_WORKFLOW_PATH: /workspace/.github/workflows/ci.yml
+      RUFF_CACHE_DIR: /tmp/ruff-cache
+      PYTEST_ADDOPTS: -p no:cacheprovider
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - ./.github/workflows/ci.yml:/workspace/.github/workflows/ci.yml:ro
+    networks:
+      - data
+
+  frontend-test:
+    build:
+      context: frontend
+      dockerfile: Dockerfile
+      target: development
+    entrypoint: []
+    command: ["npm", "test"]
+    networks:
+      - edge
+
+  e2e-test:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/e2e.Dockerfile
+    environment:
+      ESIX_BASE_URL: http://proxy:8080
+      CI: "true"
+    depends_on:
+      proxy:
+        condition: service_healthy
+    networks:
+      - edge

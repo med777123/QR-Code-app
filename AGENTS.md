@@ -19,3 +19,14 @@ Version cible : **1.0.0 Professional**. Projet : SaaS multi-tenant international
 À la fin de chaque phase : exécuter les vérifications applicables, corriger les erreurs bloquantes, rapporter les résultats réellement observés et les limites, mettre la documentation à jour, préparer un commit Git descriptif, donner un statut **PASS / FAIL / PARTIAL / BLOCKED**, puis attendre la validation du propriétaire avant la phase suivante. Aucun développement métier ne commence avant validation de la phase de conception.
 
 Les décisions structurantes et les inconnues sont suivies dans [docs/DECISIONS.md](docs/DECISIONS.md). Les critères de sortie et les dépendances de phase sont dans [docs/ROADMAP.md](docs/ROADMAP.md). Les plans de tests sont des intentions tant qu'ils ne figurent pas comme exécutés dans [docs/TEST-REPORT.md](docs/TEST-REPORT.md).
+
+## Workflow permanent
+
+- Travailler dans le worktree isolé existant sans déplacer ni supprimer les autres worktrees.
+- Créer chaque feature branch depuis `origin/main`; ne jamais développer directement sur `main`.
+- Développer, installer les dépendances et exécuter les tests dans Docker.
+- Exécuter les contrôles locaux avant le push, pousser uniquement la feature branch, ouvrir une Pull Request vers `main` et vérifier GitHub Actions.
+- Ne jamais fusionner ou pousser directement vers `main`, déployer Railway ou engager une dépense sans validation explicite du propriétaire.
+- Préserver les fichiers, commits et tests existants; ne jamais réécrire l'historique pour masquer un défaut.
+
+Sans autorisation explicite et spécifique, ne jamais exécuter `git reset --hard`, `git push --force`, `docker system prune`, `docker volume prune` ou `docker compose down -v`.

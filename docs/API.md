@@ -27,3 +27,15 @@ Base `/api/v1/`, JSON UTF-8, schéma OpenAPI versionné. Authentification par se
 | `/webhooks/payments/{provider}` | réception signée, dédupliquée et rejouable |
 
 Toutes les écritures sensibles exigent permission, validation, quota et journalisation adaptés. `Idempotency-Key` pour paiements, imports et création de ressources à risque de duplication. Aucun fichier n'est servi par une URL d'objet durable publique sans décision de publication. Les contrats précis (champs, codes, exemples, schémas) seront écrits au rythme de chaque domaine avant son implémentation et testés contre OpenAPI.
+
+## Endpoints Phase 02-A implémentés
+
+| Endpoint | Contrôle serveur |
+| --- | --- |
+| `GET /api/v1/businesses/` | Authentification; liste dérivée des appartenances actives. |
+| `POST /api/v1/tenant-context/` | Slug public + appartenance active; ignore toute tentative `business_id`. |
+| `GET /api/v1/businesses/current/` | Tenant de session validé + permission `business.view`. |
+| `GET /api/v1/businesses/current/locations/` | Tenant validé + `business.location.view`; queryset tenant. |
+| `GET /api/v1/businesses/current/locations/{uuid}/` | Même contrôle; UUID étranger uniformisé en 404. |
+
+Les conventions complètes figurent dans [API-CONVENTIONS.md](API-CONVENTIONS.md).

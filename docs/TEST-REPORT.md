@@ -65,3 +65,33 @@ Dates d'exécution : 27–28 novembre 2026. Environnement : Windows, Docker Engi
 - Les chaînes FR/EN/AR et la direction RTL sont préparées structurellement ; la localisation complète appartient aux phases produit.
 
 **Statut Phase 01 : PASS — critères locaux atteints, en attente de validation explicite avant la Phase 02.**
+
+---
+
+## Phase 02-A — Multi-tenant core
+
+Date d'exécution : 29 novembre 2026. Toutes les commandes applicatives ont été lancées dans le service Docker `backend-test` avec PostgreSQL Docker.
+
+| Contrôle exécuté | Résultat observé | Statut |
+| --- | --- | --- |
+| Inspection identité avant migration | `auth_user=0`, `django_admin_log=0`, 18 migrations existantes | PASS |
+| Transition `CustomUser` | `Applying accounts.0001_initial... OK`; commande gardée contre les données legacy | PASS |
+| Migrations métier persistantes | `tenancy.0001`, `audit.0001`, `subscriptions.0001`, puis trigger `audit.0002` : OK | PASS |
+| `python manage.py check` | `System check identified no issues` | PASS |
+| Tests d'isolation ciblés | `12 passed in 1.90s` | PASS |
+| Suite backend finale | `22 passed in 20.74s` | PASS |
+| Ruff + format + migrations | `All checks passed`, 48 fichiers formatés, aucune migration manquante, `migrate --check` réussi | PASS |
+| Contrat OpenAPI strict | `spectacular --validate --fail-on-warn` réussi après correction des serializers/opération IDs | PASS |
+| Frontend Docker | ESLint, TypeScript et build réussis; Vitest `3 passed`; avertissement bundle 623.61 kB | PASS |
+| Playwright Docker | `2 passed` contre le proxy same-origin | PASS |
+| Rejeu migration Phase 01 → 02 | Colonne admin vérifiée integer avant, UUID après; FKs `accounts_customuser` et `django_content_type`; base temporaire supprimée | PASS |
+| Garde migration legacy | Refus attendu avec `auth_user=1`, sortie `guard_exit=1`, base temporaire supprimée | PASS |
+| Services runtime | PostgreSQL, backend, frontend, proxy, Redis et Celery `healthy` | PASS |
+| Persistance média | Marqueur technique écrit par l'utilisateur `esix`, relu après redémarrage backend puis supprimé | PASS |
+| Schéma PostgreSQL persistant | 37 migrations; `django_admin_log.user_id=uuid`; FKs user/content type présentes; 0 utilisateur/entreprise fictifs | PASS |
+| Scan secrets ciblé | Aucun fichier secret suivi et aucun motif haute confiance détecté dans le worktree | PASS |
+| Évaluation RLS | `rls_runtime_ready=false` car rôle superuser/propriétaire/BYPASSRLS | PARTIAL |
+
+Scénarios réellement testés : deux entreprises et deux utilisateurs; membership étranger; sélection par slug étrangère; `business_id` injecté; UUID de localisation étrangère; session tenant falsifiée; permission retirée; rôle et historique d'abonnement cross-tenant; export, média et job tenant; abonnement courant unique; trigger PostgreSQL append-only.
+
+Limites : GitHub Actions reste à exécuter après push. RLS effectif attend le rôle runtime non propriétaire. Le build frontend réussit mais signale un chunk principal de 623.61 kB avant gzip; le découpage de routes reste à traiter avant la landing commerciale.
