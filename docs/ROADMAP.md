@@ -17,7 +17,7 @@ Les 26 modules du PRD sont attribués à ces phases ; les dépendances critiques
 
 ## Découpage Phase 02
 
-- **02-A — noyau multi-tenant :** modèles identité/entreprise/RBAC/abonnement/audit, migrations, tenant context, permissions, API minimale et tests IDOR. Implémenté sur feature branch; validation CI/PR requise avant acceptation.
+- **02-A — noyau multi-tenant :** modèles identité/entreprise/RBAC/abonnement/audit, migrations, tenant context, permissions, API minimale et tests IDOR. Implémenté sur feature branch; PR ouverte et CI verte, validation du propriétaire requise avant acceptation.
 - **02-B — défense DB et parcours identité :** séparation des rôles PostgreSQL, politiques `FORCE RLS`, tests CRUD/jointures sous rôle runtime, authentification et invitations bout en bout, super admin minimal.
 
 La Phase 02 complète ne sera PASS qu'après 02-B. La fin de 02-A autorise uniquement sa revue; elle n'autorise pas la Phase 03.
