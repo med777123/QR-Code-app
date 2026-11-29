@@ -94,4 +94,6 @@ Date d'exécution : 29 novembre 2026. Toutes les commandes applicatives ont ét�
 
 Scénarios réellement testés : deux entreprises et deux utilisateurs; membership étranger; sélection par slug étrangère; `business_id` injecté; UUID de localisation étrangère; session tenant falsifiée; permission retirée; rôle et historique d'abonnement cross-tenant; export, média et job tenant; abonnement courant unique; trigger PostgreSQL append-only.
 
-Limites : GitHub Actions reste à exécuter après push. RLS effectif attend le rôle runtime non propriétaire. Le build frontend réussit mais signale un chunk principal de 623.61 kB avant gzip; le découpage de routes reste à traiter avant la landing commerciale.
+CI GitHub initiale : l'exécution `46272758650` du commit `9e21640` a validé les jobs backend et frontend, mais le job d'intégration a échoué. Le build propre a révélé un HTTP 403 sur `/` : Vite rejetait le nom d'hôte interne `proxy`, alors que l'image locale antérieure masquait cet écart. La configuration autorise désormais explicitement `proxy`; l'image frontend a été reconstruite et les 2 tests Playwright ont réussi localement. Une nouvelle exécution GitHub Actions reste requise avant le verdict final.
+
+Limites : RLS effectif attend le rôle runtime non propriétaire. Le build frontend réussit mais signale un chunk principal de 623.61 kB avant gzip; le découpage de routes reste à traiter avant la landing commerciale.

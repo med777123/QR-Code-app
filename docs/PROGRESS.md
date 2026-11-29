@@ -25,8 +25,9 @@
 - Tests Docker multi-tenant : 13 scénarios ciblés puis 22 tests backend complets réussis; transition réelle Django Admin integer→UUID, OpenAPI strict, frontend (3 Vitest) et Playwright (2 tests) validés dans Docker.
 - RLS évalué : le rôle actuel `esix_app` est superuser, propriétaire et `BYPASSRLS`; l'activation effective est reportée à la séparation des rôles en 02-B.
 - Six services runtime healthy; volume média dédié testé après redémarrage; base persistante à 37 migrations et sans donnée métier fictive.
+- PR GitHub `#3` ouverte. La première CI (`46272758650`) a détecté un rejet HTTP 403 du host Docker `proxy` par Vite; la correction a été reconstruite puis validée par Vitest (`3 passed`) et Playwright (`2 passed`) dans Docker. La CI de confirmation reste à obtenir.
 - Aucun merge, déploiement Railway, ressource payante ou dépense.
 
 ## Prochaine porte
 
-Finaliser les contrôles Docker, la Pull Request et GitHub Actions de 02-A, puis attendre la validation du propriétaire. Ne pas commencer 02-B ni fusionner `main` sans cette validation.
+Obtenir la CI GitHub Actions verte de confirmation sur la PR `#3`, puis attendre la validation du propriétaire. Ne pas commencer 02-B ni fusionner `main` sans cette validation.
