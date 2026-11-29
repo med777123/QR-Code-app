@@ -35,6 +35,14 @@ Schéma PostgreSQL partagé avec `tenant_id` sur chaque table métier. Chaque re
 
 La documentation PostgreSQL précise que le propriétaire peut contourner RLS sans `FORCE` et qu'une table sans politique active refuse par défaut les lignes : [Row Security Policies](https://www.postgresql.org/docs/17/ddl-rowsecurity.html). Les contraintes référentielles peuvent produire des canaux indirects ; les identifiants publics doivent donc être opaques et les erreurs uniformisées.
 
+### Noyau Phase 02-A implémenté
+
+Les domaines `accounts`, `tenancy`, `subscriptions` et `audit` sont maintenant séparés. `accounts.CustomUser` utilise un UUID et l'email comme identifiant. La migration de la base Phase 01 a été préparée avant l'activation de `AUTH_USER_MODEL`; elle refuse automatiquement toute base contenant des utilisateurs historiques non migrés.
+
+Le tenant actif est résolu depuis une session écrite uniquement après validation d'une appartenance active. Le middleware ne fait confiance à aucun `business_id` client. Les vues DRF imposent une permission nommée et recherchent les enfants dans un queryset déjà filtré. Les mêmes primitives cadrent médias, exports et tâches. Voir [API-CONVENTIONS.md](API-CONVENTIONS.md) et [ERD.md](ERD.md).
+
+RLS a été évalué mais n'est pas encore activé : le rôle Phase 01 est superuser, possède les tables et a `BYPASSRLS`. Le découpage migration/runtime requis est décrit dans [RLS-EVALUATION.md](RLS-EVALUATION.md).
+
 ## Publication et QR
 
 Un site public est sélectionné par hôte vérifié ou route publiée, jamais par en-tête non approuvé. Les QR dynamiques pointent vers une URL stable sous un domaine contrôlé et sont résolus vers une destination validée, avec anti-redirection abusive et code HTTP adapté. Un QR Wi-Fi contient uniquement un payload Wi-Fi local : son scan ne peut être mesuré par le serveur. Un QR Google Review pointe vers l'URL d'avis configurée et validée ; sa destination externe n'est pas contrôlée après redirection.

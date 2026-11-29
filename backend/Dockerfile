@@ -19,8 +19,9 @@ COPY --chown=esix:esix backend/ /app/
 COPY --chown=esix:esix ../infrastructure/docker/backend-entrypoint.sh /usr/local/bin/backend-entrypoint
 RUN chmod 0555 /usr/local/bin/backend-entrypoint \
     && mkdir -p /app/staticfiles \
+    && mkdir -p /app/media \
     && mkdir -p /tmp/gunicorn \
-    && chown esix:esix /app /app/staticfiles /tmp/gunicorn
+    && chown esix:esix /app /app/staticfiles /app/media /tmp/gunicorn
 
 USER esix
 

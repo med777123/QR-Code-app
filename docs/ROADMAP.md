@@ -15,6 +15,13 @@ Les phases sont séquentielles. Chaque sortie impose tests/vérifications réels
 
 Les 26 modules du PRD sont attribués à ces phases ; les dépendances critiques sont 1→2→3/4→5/6→7. La priorité commerciale de la landing n'autorise pas de faux prix ou une inscription décorative : les fondations de la phase 2 précèdent sa mise en service. Une vitrine visuelle peut être conçue pendant le cadrage, sans prétendre être lancée.
 
+## Découpage Phase 02
+
+- **02-A — noyau multi-tenant :** modèles identité/entreprise/RBAC/abonnement/audit, migrations, tenant context, permissions, API minimale et tests IDOR. Implémenté sur feature branch; PR ouverte et CI verte, validation du propriétaire requise avant acceptation.
+- **02-B — défense DB et parcours identité :** séparation des rôles PostgreSQL, politiques `FORCE RLS`, tests CRUD/jointures sous rôle runtime, authentification et invitations bout en bout, super admin minimal.
+
+La Phase 02 complète ne sera PASS qu'après 02-B. La fin de 02-A autorise uniquement sa revue; elle n'autorise pas la Phase 03.
+
 Au 28 novembre 2026, les critères techniques de la Phase 01 sont atteints localement. Le passage à la Phase 02 reste bloqué par la porte de validation du propriétaire, conformément à la gouvernance du projet.
 
 ## Questions bloquantes avant les phases concernées

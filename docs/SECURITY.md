@@ -31,3 +31,18 @@ Actifs : identités, données commerciales, avis, PDFs importés, médias, donn�
 ## Preuves exigées avant production
 
 Tests d'autorisation et RLS, tests d'upload hostile, XSS, CSRF, webhook rejoué, QR abusif, revue OWASP, scan de dépendances, restauration sur staging isolé et revue manuelle des permissions. Une conformité légale ou sécurité ne sera pas affirmée sans audit correspondant.
+
+## Contrôles Phase 02-A
+
+- `CustomUser` UUID avec email unique; transition de migration refusée si des identités historiques sont détectées.
+- Email normalisé en minuscules avec contrainte fonctionnelle `LOWER(email)`; migration réelle de la FK Django Admin integer/bigint vers UUID testée.
+- Résolution tenant exclusivement par appartenance active; sélection persistée dans la session serveur.
+- Permissions RBAC vérifiées dans DRF; lookups enfants filtrés avant résolution de l'UUID, empêchant l'IDOR inter-tenant.
+- Helpers tenant obligatoires pour chemins médias, exports et enveloppes de jobs.
+- Relations rôle/membership/invitation et historique d'abonnement validées contre les associations cross-tenant.
+- L'auteur d'une invitation doit avoir une appartenance active au tenant, contrôlée par modèle et trigger PostgreSQL.
+- Les managers `objects` tenant refusent les accès non scopés; l'accès global porte le nom explicite `all_objects` et n'est utilisé que dans les chemins internes avec filtres/contrôles.
+- Journal d'audit append-only renforcé par trigger PostgreSQL.
+- Tests Docker avec deux entreprises couvrant slug étranger, UUID enfant modifié, session falsifiée, permission absente, export et job étrangers.
+
+Limite ouverte : RLS n'est pas réellement protecteur tant que `esix_app` reste superuser/propriétaire/BYPASSRLS. Cette limite est mesurée et non masquée; voir [RLS-EVALUATION.md](RLS-EVALUATION.md).

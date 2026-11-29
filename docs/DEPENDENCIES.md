@@ -36,5 +36,6 @@ Recorded on 2026-11-27 from the npm registry and PyPI project metadata. Exact di
 | PostgreSQL | `18.6-alpine` | `sha256:9ba53c7d41ea093baf5c1ba635ba5434c4f979880527d49bb7d9237d3193085b` |
 | Nginx | `1.28.0-alpine` | `sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284` |
 | Redis | `8.2.0-alpine` | `sha256:7521abdff715d396aa482183942f3fe643344287c29ccb66eee16ac08a92190f` |
+| Playwright | `v1.65.1-noble` | `sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579` |
 
 Les tags exacts sont utilisés dans les fichiers ; les digests servent de trace de provenance Phase 01. Toute nouvelle dépendance exige une revue de version, licence et maintenance, puis une mise à jour du lock.

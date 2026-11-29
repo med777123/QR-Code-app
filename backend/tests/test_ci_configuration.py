@@ -1,6 +1,12 @@
+import os
 from pathlib import Path
 
-WORKFLOW = Path(__file__).parents[2] / ".github" / "workflows" / "ci.yml"
+WORKFLOW = Path(
+    os.environ.get(
+        "CI_WORKFLOW_PATH",
+        Path(__file__).parents[2] / ".github" / "workflows" / "ci.yml",
+    )
+)
 
 
 def test_ci_uses_runner_compatible_with_pinned_python() -> None:
